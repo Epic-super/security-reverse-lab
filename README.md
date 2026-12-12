@@ -58,7 +58,7 @@
 |---|---|---|---|
 | 1 | [serde-field-name-debugging](./01-reverse/01-windows/serde-field-name-debugging/) | **为什么补丁对了却不生效？** | 推导链最完整；serde 字段名大小写陷阱；5 个完整可运行的复现步骤（含 mock 服务代码） |
 | 2 | [client-auth-bypass-tauri](./01-reverse/01-windows/client-auth-bypass-tauri/) | **这个授权机制到底怎么被绕过的？** | 漏洞原理 + 7 处补丁链 + serde 字段表定位 + 邮件头式归因思路 |
-| 3 | [electron-native-verification-methodology](./01-reverse/01-windows/electron-native-verification-methodology/) | **怎么确认补丁真的在进程里生效？** | 三层验证方法论：部署层（内容比对）/ 网络层（端到端自检）/ 验证层（构建分派）；跨 Electron 与原生 vtable |
+| 3 | [electron-native-verification-methodology](./01-reverse/01-windows/electron-native-verification-methodology/) | **怎么确认补丁真的在进程里生效？** | 分层验证范式（五层限制图）+ asar 整文件校验 A/B/A 推导 + 81→2 虚表筛选 + P8 有害/P9 绕 WinRT；17 条踩坑 |
 
 **一句话串起来**：第 1 篇教你**定位问题**（请求体是黄金信号），第 2 篇教你**理解机制**（授权状态为何可篡改），第 3 篇教你**验证结果**（别信源文件，信进程）。
 
