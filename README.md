@@ -49,6 +49,23 @@
 └── artifacts/       # 脚本、样本哈希、ida/py 辅助文件
 ```
 
+#### 桌面客户端授权审计 · 三篇连读
+
+`01-windows/` 下有三篇围绕**同一个核心教训**的文章——客户端校验不是安全边界。
+它们来自同一个 Tauri/Rust 桌面样本，角度互补，建议按顺序读：
+
+| 顺序 | 文章 | 回答什么问题 | 独特价值 |
+|---|---|---|---|
+| 1 | [serde-field-name-debugging](./01-reverse/01-windows/serde-field-name-debugging/) | **为什么补丁对了却不生效？** | 推导链最完整；serde 字段名大小写陷阱；5 个完整可运行的复现步骤（含 mock 服务代码） |
+| 2 | [client-auth-bypass-tauri](./01-reverse/01-windows/client-auth-bypass-tauri/) | **这个授权机制到底怎么被绕过的？** | 漏洞原理 + 7 处补丁链 + serde 字段表定位 + 邮件头式归因思路 |
+| 3 | [electron-native-verification-methodology](./01-reverse/01-windows/electron-native-verification-methodology/) | **怎么确认补丁真的在进程里生效？** | 三层验证方法论：部署层（内容比对）/ 网络层（端到端自检）/ 验证层（构建分派）；跨 Electron 与原生 vtable |
+
+**一句话串起来**：第 1 篇教你**定位问题**（请求体是黄金信号），第 2 篇教你**理解机制**（授权状态为何可篡改），第 3 篇教你**验证结果**（别信源文件，信进程）。
+
+> 三篇都做了脱敏：产品名、域名、人名、机器名、路径、补丁偏移全部占位为
+> `TARGET_SAMPLE` / `TARGET` / `USER_A` / `MACHINE_ID` / `USER_HOME` / `OFFSET_1..7`。
+> 保留的是方法论、协议结构、xref 定位手法和判定信号——这些才是能迁移到下个样本的东西。
+
 ### `02-pentest/` 漏洞挖掘
 
 按**攻击面**而不是按漏洞类型分目录，因为挖洞时你面对的是"一个网站"而不是"一类漏洞"。
