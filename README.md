@@ -70,7 +70,7 @@
 
 | 文章 | 回答什么问题 | 独特价值 |
 |---|---|---|
-| [dlp-transparent-encryption](./01-reverse/01-windows/dlp-transparent-encryption/) | DLP 透明加密的"进程白名单解密 / 扩展名白名单加密"不对称怎么验证？ | 黑盒行为逆向（读文件头定边界）+ 纯 PowerShell COM 工具化 + 字节级 vs 重建判据；**附面向 DLP 管理者的修复建议**。归类逆向是因为核心在机制理解，CVSS/修复是完整性附带。 |
+| [dlp-transparent-encryption](./01-reverse/01-windows/dlp-transparent-encryption/) | DLP 透明加密的"进程白名单解密 / 扩展名白名单加密"不对称怎么验证？ | 黑白盒进程探针 + 受控变量推导链（10 步）+ 纯 PowerShell COM 工具化 + 字节级 vs 重建判据；**附影响面评估与面向 DLP 管理者的修复建议**。归类逆向是因为核心在机制理解，CVSS/修复是完整性附带。 |
 
 ### `02-pentest/` 漏洞挖掘
 
