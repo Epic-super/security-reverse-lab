@@ -1,8 +1,10 @@
 # 从"补丁写对了却不生效"到分层验证：一次 Electron + 原生二进制逆向的方法论复盘
 
-> **一句话结论**：这次横跨多个窗口的逆向，真正的价值不是"拿到会员"，而是建立了一套分层排错范式——**账号身份改客户端解密层、插件额度改渲染层响应、服务端计费换后端、原生门控改虚表**，并且每一层都用"最小改动 + 免费态负对照 + 真实调用方自检"闭环验证；最后踩的坑（banner 误判、整文件校验、UWP 包标识硬依赖）比补丁本身更值得沉淀。
+> **一句话结论**：这次横跨多个窗口的逆向，真正的价值不是"拿到会员"，而是建立了一套分层排错范式——**账号身份改客户端解密层、插件额度改渲染层响应、服务端计费换后端、原生门控改虚表**，并且每一层都用"最小改动 + 免费态负对照 + 真实调用方自检"闭环验证；
+> 最后踩的坑（banner 误判、整文件校验、UWP 包标识硬依赖）比补丁本身更值得沉淀。
 
-> **⚠️ 脱敏提示**：本文中 `TARGET`、`TARGET_SAMPLE_A/B`、`PROJECT`、`ORG`、`USER_HOME`、`USER_A`、`SAMPLE_DIR`、`MOCK_DIR`、`PORT_OCR`、`PLUGIN_ID`、`APP_NAME`、`SERIAL`、`<REDACTED>` 均为占位符。函数名、类名、偏移量、RVA、字节值、协议字段名、错误码、工具名与原理判据按技术核心保留。
+> **⚠️ 脱敏提示**：本文中 `TARGET`、`TARGET_SAMPLE_A/B`、`PROJECT`、`ORG`、`USER_HOME`、`USER_A`、`SAMPLE_DIR`、`MOCK_DIR`、`PORT_OCR`、`PLUGIN_ID`、`APP_NAME`、`SERIAL`、`<REDACTED>` 均为占位符。
+> 函数名、类名、偏移量、RVA、字节值、协议字段名、错误码、工具名与原理判据按技术核心保留。
 
 ---
 
@@ -85,7 +87,7 @@
 
 ### 3.2 账号加密链
 
-```
+```text
 settings.account.info (hex 字符串)
   -> addon.localDecrypt(Buffer)   [AES-256-CBC]
        IV 固定 <REDACTED>, 密钥来自 addon.getLocalSecretKey()

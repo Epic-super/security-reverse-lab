@@ -1,8 +1,12 @@
 # 客户端授权状态可被本地配置篡改绕过：一次 Tauri/Rust 桌面样本的逆向分析
 
-> **一句话结论**：`TARGET_SAMPLE` 把"是否已授权"这一客户端状态直接绑定到本地配置文件中的 `CardKey` 字段，且该字段序列化名是大写驼峰 `CardKey`。攻击者只需在 `system_cache.dat` 中写入任意满足长度要求的 `SERIAL`，即可让客户端自行向服务端发起带卡号的校验请求；配合本地假服务端（mock）返回合法结构，即可完全绕过授权码界面进入主功能面板。根因是**客户端把本地可写的状态当成了安全边界**。
+> **一句话结论**：`TARGET_SAMPLE` 把"是否已授权"这一客户端状态直接绑定到本地配置文件中的 `CardKey` 字段，且该字段序列化名是大写驼峰 `CardKey`。
+> 攻击者只需在 `system_cache.dat` 中写入任意满足长度要求的 `SERIAL`，即可让客户端自行向服务端发起带卡号的校验请求；
+> 配合本地假服务端（mock）返回合法结构，即可完全绕过授权码界面进入主功能面板。
+> 根因是**客户端把本地可写的状态当成了安全边界**。
 
-> **⚠️ 脱敏提示**：`TARGET`、`TARGET_SUBDOMAIN`、`TARGET_SAMPLE`、`ORG_NV`、`USER_HOME`、`SERIAL`、`MACHINE_ID`、`USER_A`、`ORDER_ID`、`DB_NAME`、`TABLE_NAME`、`<REDACTED>`、`<REDACTED_EMAIL>` 均为占位符。本文只保留函数名、偏移量、协议字段、算法推导链与判据，不包含可直接使用的成品生成器。
+> **⚠️ 脱敏提示**：`TARGET`、`TARGET_SUBDOMAIN`、`TARGET_SAMPLE`、`ORG_NV`、`USER_HOME`、`SERIAL`、`MACHINE_ID`、`USER_A`、`ORDER_ID`、`DB_NAME`、`TABLE_NAME`、`<REDACTED>`、`<REDACTED_EMAIL>` 均为占位符。
+> 本文只保留函数名、偏移量、协议字段、算法推导链与判据，不包含可直接使用的成品生成器。
 
 ---
 

@@ -1,8 +1,11 @@
 # 从"配置写对了却不生效"到 serde 字段名：一次桌面样本授权逻辑的逆向复盘
 
-> **一句话结论**：本次对话真正的技术发现是——客户端读不到卡密，不是因为卡密错，而是因为配置里的键名写成了 `card_key`，而程序反序列化时期望的是 **`CardKey`**（大写驼峰）。serde 静默忽略了未知字段，导致配置每次被重写时这个键都被抹掉。定位手段不是反汇编，而是**看客户端实际发出的 HTTP 请求体里有没有 `card` 字段**。
+> **一句话结论**：本次对话真正的技术发现是——客户端读不到卡密，不是因为卡密错，而是因为配置里的键名写成了 `card_key`，而程序反序列化时期望的是 **`CardKey`**（大写驼峰）。
+> serde 静默忽略了未知字段，导致配置每次被重写时这个键都被抹掉。
+> 定位手段不是反汇编，而是**看客户端实际发出的 HTTP 请求体里有没有 `card` 字段**。
 
-> **⚠️ 脱敏提示**：本文中 `TARGET`、`TARGET_SAMPLE`、`ORG_NV`、`SERIAL`、`<REDACTED>`、`USER_HOME`、`MACHINE_ID`、`USER_A`、`APP_NAME` 均为占位符。函数类名、偏移量、RVA、字节值、协议字段名属技术核心，予以保留。
+> **⚠️ 脱敏提示**：本文中 `TARGET`、`TARGET_SAMPLE`、`ORG_NV`、`SERIAL`、`<REDACTED>`、`USER_HOME`、`MACHINE_ID`、`USER_A`、`APP_NAME` 均为占位符。
+> 函数类名、偏移量、RVA、字节值、协议字段名属技术核心，予以保留。
 
 ---
 
@@ -200,7 +203,7 @@ data = InitPayload {
 
 **看到的现象**（决定性证据）：
 
-```
+```text
 第一次（写 card_key）：
 POST /api/card/init
 body: {"program_name":"cursor","version":"4.4.119","client_target":"windows-x86_64"}
@@ -231,7 +234,7 @@ body: {"program_name":"cursor","version":"4.4.119","client_target":"windows-x86_
 
 这一节是全文重点。**"猜"和"验证"的过程不能删**，因为那才是可复用的能力。
 
-```
+```text
 【观察 1】
 mock 日志里 /api/card/init 的请求体只有 3 个字段，没有 card。
 → 说明：客户端认为自己"没有卡"。
