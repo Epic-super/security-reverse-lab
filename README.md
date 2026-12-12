@@ -66,6 +66,12 @@
 > `TARGET_SAMPLE` / `TARGET` / `USER_A` / `MACHINE_ID` / `USER_HOME` / `OFFSET_1..7`。
 > 保留的是方法论、协议结构、xref 定位手法和判定信号——这些才是能迁移到下个样本的东西。
 
+#### 跨类案例 · 机制逆向 + 防御视角
+
+| 文章 | 回答什么问题 | 独特价值 |
+|---|---|---|
+| [dlp-transparent-encryption](./01-reverse/01-windows/dlp-transparent-encryption/) | DLP 透明加密的"进程白名单解密 / 扩展名白名单加密"不对称怎么验证？ | 黑盒行为逆向（读文件头定边界）+ 纯 PowerShell COM 工具化 + 字节级 vs 重建判据；**附面向 DLP 管理者的修复建议**。归类逆向是因为核心在机制理解，CVSS/修复是完整性附带。 |
+
 ### `02-pentest/` 漏洞挖掘
 
 按**攻击面**而不是按漏洞类型分目录，因为挖洞时你面对的是"一个网站"而不是"一类漏洞"。
