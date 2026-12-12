@@ -1,4 +1,4 @@
-# FelixVec · Reverse & Security Notes
+# Security & Reverse Lab
 
 > 一个把**逆向分析**和**漏洞挖掘**并排放的公开笔记本。
 > 目标：让每一次挖洞、每一个脱壳、每一个复现都留下**可检索、可复用、可复现**的沉淀。
@@ -119,7 +119,7 @@ fix/<path>      # 修文档
 **提交信息：**
 
 ```
-[type](scope): 简短说明
+`[type](scope): 简短说明`
 
 type:  docs | rev | pentest | lab | tool | chore
 scope: 01-reverse/02-android, 02-pentest/01-web/sqli ...
